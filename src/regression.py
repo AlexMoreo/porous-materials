@@ -217,9 +217,13 @@ class NeuralRegressor:
         self.model.to(torch.device(device))
         self.model.load_state_dict(torch.load(path, map_location=torch.device(device)))
         parent = Path(path).parent
-        self.adapt_X = joblib.load(join(parent, f'{self.checkpoint_id}_adaptX.pkl'))
-        self.adapt_Y = joblib.load(join(parent, f'{self.checkpoint_id}_adaptY.pkl'))
-        self.adapt_Z = joblib.load(join(parent, f'{self.checkpoint_id}_adaptZ.pkl'))
+        # the adapters are named after the id found in the checkpoint's file name (best_model_<id>.pt),
+        # so that packages saved under a different (e.g., legacy) id can be loaded
+        stem = Path(path).stem
+        checkpoint_id = stem[len('best_model_'):] if stem.startswith('best_model_') else self.checkpoint_id
+        self.adapt_X = joblib.load(join(parent, f'{checkpoint_id}_adaptX.pkl'))
+        self.adapt_Y = joblib.load(join(parent, f'{checkpoint_id}_adaptY.pkl'))
+        self.adapt_Z = joblib.load(join(parent, f'{checkpoint_id}_adaptZ.pkl'))
         return self
 
     def loss_fn(self, X, X_hat, Y, Y_hat, Z, Z_hat, Z_null, Y_mask=None):

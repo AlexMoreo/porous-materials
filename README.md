@@ -116,6 +116,13 @@ This stores:
 - a small parameter file used by inference
 - an uncertainty model for flagging out-of-distribution inputs
 
+The package directory contains, for each of the four regressors (`AEcomp`, `AEfull`, `AE2comp`, `AE2full`),
+a `best_model_<id>.pt` checkpoint and three adapters `<id>_adaptX.pkl`, `<id>_adaptY.pkl`, `<id>_adaptZ.pkl`,
+plus `params.dict` and `uncertainty_X.pkl`. (Packages trained with earlier versions used the ids
+`AEzy`, `AEZY`, `AE2zy`, `AE2ZY` and can still be loaded; however, those names differ only in letter case, so
+such a package is silently corrupted if copied, zipped or unzipped on a case-insensitive file system such as the
+default ones of Windows and macOS. `inference.py` detects incomplete or inconsistent packages and says so.)
+
 ## Repository Scope
 
 This repository is being released primarily to make the regressor implementation explicit and inspectable. It should be read as a reference implementation of the modeling pipeline rather than as a polished benchmark suite.

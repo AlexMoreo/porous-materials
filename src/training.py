@@ -9,6 +9,7 @@ from regression import NeuralRegressor
 import argparse
 
 from uncertainty import Uncertainty
+from checkpoints import IDS
 
 
 def parse_args():
@@ -62,7 +63,7 @@ def NewRegressorA_pca(model_path=None, cuda=False):
             Xdim=10, Zdim=10, Ydim=10, Ldim=1024, hidden=[1024]
         ), wX=0, wZ=0.0001, X_red=10, Z_red=10, Y_red=10, lr=0.001, cuda=cuda,
         weight_decay=0.00000001, max_epochs=25_000, normalize_XYZ=True,
-        checkpoint_dir=model_path, checkpoint_id='AEzy',
+        checkpoint_dir=model_path, checkpoint_id=IDS['A_pca'],
         allow_incomplete_Y=False, allow_incomplete_Z=False
     )
 
@@ -75,7 +76,7 @@ def NewRegressorA_raw(Gi_dim, V_dim, Go_dim, model_path=None, cuda=False):
         #X_red=Gi_dim, Z_red=V_dim, Y_red=Go_dim,
         lr=0.001, cuda=cuda,
         weight_decay=0.00000001, max_epochs=50_000, normalize_XYZ=True,
-        checkpoint_dir=model_path, checkpoint_id='AEZY',
+        checkpoint_dir=model_path, checkpoint_id=IDS['A_raw'],
         allow_incomplete_Y=True, allow_incomplete_Z=True
     )
 
@@ -86,7 +87,7 @@ def NewRegressorB_pca(model_path=None, cuda=False):
             Xdim=10, Zdim=10, Ydim=10, Ldim=1024, hidden=[1024]
         ), wX=0, wZ=0.001, X_red=10, Z_red=10, Y_red=10, lr=0.001, cuda=cuda,
         weight_decay=0.00000001, max_epochs=25_000, normalize_XYZ=True,
-        checkpoint_dir=model_path, checkpoint_id='AE2zy',
+        checkpoint_dir=model_path, checkpoint_id=IDS['B_pca'],
         allow_incomplete_Y=False, allow_incomplete_Z = False
     )
 
@@ -99,7 +100,7 @@ def NewRegressorB_raw(Gi_dim, V_dim, Go_dim, model_path=None, cuda=False):
         # X_red=Gi_dim, Z_red=V_dim, Y_red=Go_dim,
         lr=0.001, cuda=cuda,
         weight_decay=0.00000001, max_epochs=50_000, normalize_XYZ=True,
-        checkpoint_dir=model_path, checkpoint_id='AE2ZY',
+        checkpoint_dir=model_path, checkpoint_id=IDS['B_raw'],
         allow_incomplete_Y=True, allow_incomplete_Z=True
     )
 

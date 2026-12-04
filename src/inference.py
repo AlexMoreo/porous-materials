@@ -5,6 +5,7 @@ from os.path import join
 from data import load_test_data
 from training import *
 from regression import closest_to_mean
+from checkpoints import resolve_checkpoint_ids, load_checked
 import argparse
 import numpy as np
 import pandas as pd
@@ -79,17 +80,19 @@ if __name__ == '__main__':
         (f'Unexpected dimension for input gas. Expected by the model: {Gi_dim}, '
          f'found in {args.input}: {Gin.shape[1]}')
 
+    ids = resolve_checkpoint_ids(model_path)  # fails early, listing missing files, if the package is incomplete
+
     print('Loading AE-type 1 over (z,y)')
-    regressor_a_pca = NewRegressorA_pca().load_model(join(model_path, 'best_model_AEzy.pt'))
+    regressor_a_pca = load_checked(NewRegressorA_pca(), model_path, ids['A_pca'])
 
     print('Loading AE-type 1 over (Z,Y)')
-    regressor_a_raw = NewRegressorA_raw(Gi_dim, V_dim, Go_dim).load_model(join(model_path, 'best_model_AEZY.pt'))
+    regressor_a_raw = load_checked(NewRegressorA_raw(Gi_dim, V_dim, Go_dim), model_path, ids['A_raw'])
 
     print('Loading AE-type 2 over (z,y)')
-    regressor_b_pca = NewRegressorB_pca().load_model(join(model_path, 'best_model_AE2zy.pt'))
+    regressor_b_pca = load_checked(NewRegressorB_pca(), model_path, ids['B_pca'])
 
     print('Loading AE-type 2 over (Z,Y)')
-    regressor_b_raw = NewRegressorB_raw(Gi_dim, V_dim, Go_dim).load_model(join(model_path, 'best_model_AE2ZY.pt'))
+    regressor_b_raw = load_checked(NewRegressorB_raw(Gi_dim, V_dim, Go_dim), model_path, ids['B_raw'])
 
     uncertainty_X = joblib.load(join(model_path, 'uncertainty_X.pkl'))
 
